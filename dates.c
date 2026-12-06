@@ -639,9 +639,9 @@ tm_setfromiso8601 (struct tm *dt, char *str)
     size_t len;
   } parts[] =
   {
-    [0] = {2, &annee}, [1] = {3, &mois}, [2] = {4, &jour},
-    [3] = {6, &heure}, [4] = {8, &min}, [5] = {10, &sec}, [6] = {12, &fsec},
-    [7] = {17, &gheure},[8] = {19, &gmin},
+    [0] = {2, &annee, 0}, [1] = {3, &mois, 0}, [2] = {4, &jour, 0},
+    [3] = {6, &heure, 0}, [4] = {8, &min, 0}, [5] = {10, &sec, 0}, [6] = {12, &fsec, 0},
+    [7] = {17, &gheure, 0},[8] = {19, &gmin, 0},
   };
   /* *INDENT-ON* */
 
@@ -660,10 +660,6 @@ tm_setfromiso8601 (struct tm *dt, char *str)
       substr[parts[part].len = (size_t) (pmatch[parts[part].index].rm_eo - pmatch[parts[part].index].rm_so)] = 0;
     *(parts[part].pvar) = atoi (substr);
   }
-
-  float msec = (float) fsec;
-  for (size_t i = parts[6].len; i > 0; i--)
-    msec /= 10;
 
   int deltad = 0;
   // Midnight is a special case and may be referred to as either "00:00" or "24:00". "2007-04-05T24:00" is the same instant as "2007-04-06T00:00"
